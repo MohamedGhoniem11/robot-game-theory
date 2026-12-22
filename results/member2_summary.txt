@@ -1,0 +1,48 @@
+BR1(q=1/10) = ['G']   BR2(p=1/10) = ['G']
+BR1(q=2/7) = ['G', 'Y']   BR2(p=2/7) = ['G', 'Y']
+BR1(q=1/2) = ['Y']   BR2(p=1/2) = ['Y']
+Mixed NE: p = 2/7, q = 2/7
+Expected payoffs: 5/7, 5/7
+P(GG) = 4/49 = 8.16%
+P(GY) = 10/49 = 20.41%
+P(YG) = 10/49 = 20.41%
+P(YY) = 25/49 = 51.02%
+Expected rounds per conflict = 49/24 = 2.042
+Monte Carlo, 100,000 rounds: 8.08% collisions per round, 2.041 rounds per conflict
+
+All equilibria (nashpy)
+game        p(G)        p(Y)        p(S)        q(G)        q(Y)        q(S)        u1          u2
+3x3         1           0           0           0           1           0           5           0
+3x3         0           1           0           1           0           0           0           5
+3x3         2/7         5/7         0           2/7         5/7         0           5/7         5/7
+2x2         1           0           -           0           1           -           5           0
+2x2         0           1           -           1           0           -           0           5
+2x2         2/7         5/7         -           2/7         5/7         -           5/7         5/7
+
+B sees A's move (2x4)
+A \ B plan  GG          GY          YG          YY
+G           (-10, -10)  (-10, -10)  (5, 0)      (5, 0)
+Y           (0, 5)      (1, 1)      (0, 5)      (1, 1)
+Pure NE     (G, YG)     (G, YY)     (Y, GG)
+
+B does not see A's move (2x2)
+A \ B plan  G           Y
+G           (-10, -10)  (5, 0)
+Y           (0, 5)      (1, 1)
+Pure NE     (G, Y)      (Y, G)
+
+Full tree with S: 3x27 matrix, pure NE only
+Pure NE     (G, YGG)    (G, YGY)    (G, YGS)    (G, YYG)    (G, YYY)    (G, YYS)    (G, YSG)    (G, YSY)    (G, YSS)    (Y, GGG)    (Y, GGY)    (Y, GGS)
+
+Remove B's plans with S: 3x8
+A \ B plan  GGG         GGY         GYG         GYY         YGG         YGY         YYG         YYY
+G           (-10, -10)  (-10, -10)  (-10, -10)  (-10, -10)  (5, 0)      (5, 0)      (5, 0)      (5, 0)
+Y           (0, 5)      (0, 5)      (1, 1)      (1, 1)      (0, 5)      (0, 5)      (1, 1)      (1, 1)
+S           (-1, 3)     (0, 1)      (-1, 3)     (0, 1)      (-1, 3)     (0, 1)      (-1, 3)     (0, 1)
+Pure NE     (G, YGG)    (G, YGY)    (G, YYG)    (G, YYY)    (Y, GGG)    (Y, GGY)
+
+Remove A's row S and merge equal plans: 2x4
+A \ B plan  GG          GY          YG          YY
+G           (-10, -10)  (-10, -10)  (5, 0)      (5, 0)
+Y           (0, 5)      (1, 1)      (0, 5)      (1, 1)
+Pure NE     (G, YG)     (G, YY)     (Y, GG)
