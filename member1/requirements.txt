@@ -1,0 +1,7 @@
+matplotlib
+networkx
+nashpy
+numpy
+pandas
+pytest
+scipy

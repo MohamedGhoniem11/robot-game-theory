@@ -1,0 +1,8 @@
+result,by_hand,by_code,match
+"Strictly dominated (Robot 1)","{S}","{S}",True
+"Rationalizable R1","{G,Y}","{G,Y}",True
+"Rationalizable R2","{G,Y}","{G,Y}",True
+"BR1(G)","{Y}","{Y}",True
+"BR1(Y)","{G}","{G}",True
+"BR1(S)","{G}","{G}",True
+"Pure NE","(G,Y) (Y,G)","(G,Y) (Y,G)",True

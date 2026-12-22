@@ -1,0 +1,7 @@
+Collision payoff = -50
+Eliminate Robot 1 strategy S
+Eliminate Robot 2 strategy S
+Survivors: ['G', 'Y'] x ['G', 'Y']
+Pure NE: (G,Y) payoffs (5,0), (Y,G) payoffs (0,5)
+Mixed NE: P(G) = 0.0741, collision probability = 0.5487%
+Original (-10): P(G) = 0.2857, collision probability = 8.1633%

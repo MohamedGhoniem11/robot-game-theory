@@ -1,0 +1,4 @@
+Eliminate Robot 1 strategy S
+Eliminate Robot 2 strategy S
+Survivors: ['G', 'Y'] x ['G', 'Y']
+Pure NE: (G,Y) payoffs (5,0), (Y,G) payoffs (0,5)

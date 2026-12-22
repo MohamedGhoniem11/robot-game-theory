@@ -1,0 +1,17 @@
+== 3x3 game ==
+Robot 1 G: strictly=False, weakly=False, dominating mix=none
+Robot 1 Y: strictly=False, weakly=False, dominating mix=none
+Robot 1 S: strictly=True, weakly=True, dominating mix=0.01*G + 0.99*Y
+UD1 = ['G', 'Y']
+Robot 2 G: strictly=False, weakly=False, dominating mix=none
+Robot 2 Y: strictly=False, weakly=False, dominating mix=none
+Robot 2 S: strictly=True, weakly=True, dominating mix=0.01*G + 0.99*Y
+UD2 = ['G', 'Y']
+== 2x2 reduced game ==
+Robot 1 G: strictly=False, weakly=False, dominating mix=none
+Robot 1 Y: strictly=False, weakly=False, dominating mix=none
+UD1 = ['G', 'Y']
+Robot 2 G: strictly=False, weakly=False, dominating mix=none
+Robot 2 Y: strictly=False, weakly=False, dominating mix=none
+UD2 = ['G', 'Y']
+Rationalizable: R1=['G', 'Y'], R2=['G', 'Y']
