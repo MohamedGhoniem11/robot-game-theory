@@ -1,0 +1,19 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Course handouts and local notes or images
+*.pdf
+*.png
+*.md
+!/README.md
