@@ -43,7 +43,7 @@ class MixedNE(Agent):
 
 
 class FCFSRobot(Agent):
-    """Give the aisle to the earlier arrival, then use robot ID for ties."""
+    """Follow the guide’s conditional YG plan; use robot ID for simultaneous ties."""
 
     name = "FCFSRobot"
 
@@ -55,7 +55,7 @@ class FCFSRobot(Agent):
         if arrived_first is True:
             return "G"
         if arrived_first is False:
-            return "Y"
+            return "G" if obs.get("opp_action") == "Y" else "Y"
         try:
             opponent_id = int(obs["opp_id"])
         except (KeyError, TypeError, ValueError) as error:

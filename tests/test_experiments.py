@@ -3,7 +3,7 @@ import csv
 import pytest
 
 from agents.policies import create_agent
-from experiments.run_all import CSV_COLUMNS, SUMMARY_COLUMNS, run_and_write_experiments
+from experiments.run_all import _experiment_cases, CSV_COLUMNS, SUMMARY_COLUMNS, run_and_write_experiments
 
 
 def test_experiment_runner_writes_encounters_and_delivery_summary(tmp_path) -> None:
@@ -38,3 +38,14 @@ def test_experiment_runner_writes_encounters_and_delivery_summary(tmp_path) -> N
 def test_experiment_runner_rejects_non_positive_run_sizes(tmp_path, seeds, ticks) -> None:
     with pytest.raises(ValueError, match="positive"):
         run_and_write_experiments(seeds, ticks, tmp_path, create_agent)
+
+
+def test_e4_different_condition_assigns_opposite_priors_within_fleet() -> None:
+    cases = {name: selector for name, _seed, selector, _config in _experiment_cases(1, 1)}
+    different = cases["E4_different"]
+    first_policy, first_options = different(0)
+    second_policy, second_options = different(19)
+
+    assert first_policy == second_policy == "BeliefLearner"
+    assert first_options["initial_counts"] == (1, 3)
+    assert second_options["initial_counts"] == (3, 1)

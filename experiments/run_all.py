@@ -62,7 +62,11 @@ def _experiment_cases(seeds: int, ticks: int) -> Iterator[tuple[str, int, Policy
         for seed in range(seeds):
             yield (
                 f"E4_{label}", seed,
-                lambda _robot, c=counts: ("BeliefLearner", {"initial_counts": c}), config(),
+                lambda robot, label=label, c=counts: (
+                    "BeliefLearner",
+                    {"initial_counts": ((1, 3) if robot < 10 else (3, 1))}
+                    if label == "different" else {"initial_counts": c},
+                ), config(),
             )
 
     for seed in range(seeds):

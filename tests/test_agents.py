@@ -94,9 +94,20 @@ def test_fcfs_uses_arrival_order_then_robot_id() -> None:
     robot = FCFSRobot(robot_id=2)
 
     assert robot.act({"arrived_first": True, "opp_id": 7}) == "G"
-    assert robot.act({"arrived_first": False, "opp_id": 7}) == "Y"
+    assert robot.act({"arrived_first": False, "opp_id": 7, "opp_action": "G"}) == "Y"
+    assert robot.act({"arrived_first": False, "opp_id": 7, "opp_action": "Y"}) == "G"
     assert robot.act({"arrived_first": None, "opp_id": 7}) == "G"
     assert FCFSRobot(robot_id=7).act({"arrived_first": None, "opp_id": 2}) == "Y"
+
+
+def test_fcfs_follower_goes_when_first_robot_yields() -> None:
+    follower = FCFSRobot(robot_id=7)
+    assert follower.act({"arrived_first": False, "opp_id": 2, "opp_action": "Y"}) == "G"
+
+
+def test_fcfs_follower_yields_when_first_robot_goes() -> None:
+    follower = FCFSRobot(robot_id=7)
+    assert follower.act({"arrived_first": False, "opp_id": 2, "opp_action": "G"}) == "Y"
 
 
 @pytest.mark.parametrize(

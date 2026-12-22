@@ -8,7 +8,7 @@ let tracked=null, bots=[]
 const tips={
  BeliefLearner:'Remembers each opponent and updates its estimate after every round.',
  MixedNE:'Chooses Go 28.57% of the time. Otherwise it waits.',
- FCFSRobot:'The earlier robot goes first. If tied, the lower ID wins.',
+ FCFSRobot:'Go first. If second, yield to Go and take the aisle if the first robot yields. Lower ID wins simultaneous ties.',
  BeliefRobot:'Chooses the best move using a fixed estimate of how often the opponent goes.',
  AlwaysGo:'Always enters. Two of these robots will collide every time they meet.',
  AlwaysYield:'Always waits when opposed. Two of these robots can wait forever.',
@@ -369,7 +369,7 @@ function detail(e){
   const scores=r.scores??frames[0].matrix.map(row=>sum(row.map(([u],j)=>u*distribution[j])))
   const points=scores.map(x=>Math.abs(x)<.005?'0.00':x.toFixed(2))
   const best=['Go','Yield','Slow'].filter((_,i)=>Math.abs(scores[i]-Math.max(...scores))<1e-9)
-  const reason={FCFSRobot:'Earlier arrival wins. Lower ID breaks ties.',MixedNE:'Fresh random draw each round.',Custom:'Uses your custom Go chance.',AlwaysGo:'Always enters.',AlwaysYield:'Always waits.'}
+  const reason={FCFSRobot:'Earlier robot goes; later robot responds YG. Lower ID breaks simultaneous ties.',MixedNE:'Fresh random draw each round.',Custom:'Uses your custom Go chance.',AlwaysGo:'Always enters.',AlwaysYield:'Always waits.'}
   $('detail').innerHTML+=`<div class="box"><b>R${r.id}</b> · ${r.belief?'Believed':visible?'Observed':'Modelled'} opponent Go ${pct(p)}
   <p>${r.action==='S'?'The Slow trial overrode the usual rule.':reason[r.policy]||(visible?'Uses its belief even after seeing '+names[other.action]+'.':'Highest expected score. Yield wins ties.')}</p>
   <p>Go ${points[0]}　Yield ${points[1]}　Slow ${points[2]}</p>
