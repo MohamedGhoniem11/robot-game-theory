@@ -7,13 +7,12 @@ import random
 import sys
 from typing import Any
 
-from agents.base import ACTIONS, Agent
-from game.payoffs import PAYOFFS
-
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+from agents.base import ACTIONS, Agent
+from game.payoffs import PAYOFFS
 
 
 OPEN_TICK = 15
