@@ -1,6 +1,6 @@
 import pytest
 
-from beliefs import BeliefRobot, br_to_belief, choose_best_response, expected_payoff
+from agents.beliefs import BeliefRobot, br_to_belief, choose_best_response, expected_payoff
 from agents.base import Agent
 from agents.policies import (
     AlwaysGo,
@@ -10,7 +10,7 @@ from agents.policies import (
     create_agent,
 )
 from game.payoffs import A, B, PAYOFFS
-from learning import BeliefLearner
+from agents.learning import BeliefLearner
 
 
 def test_expected_payoff_uses_belief_over_opponent_actions() -> None:
@@ -122,3 +122,4 @@ def test_factory_maps_experiment_options_to_agent_settings() -> None:
 def test_factory_rejects_unknown_policy() -> None:
     with pytest.raises(ValueError, match="unknown policy"):
         create_agent("Unknown", robot_id=1)
+

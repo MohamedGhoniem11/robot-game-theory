@@ -7,8 +7,8 @@ from typing import Any
 import numpy as np
 
 from agents.base import Agent
-from beliefs import BeliefRobot
-from learning import BeliefLearner
+from agents.beliefs import BeliefRobot
+from agents.learning import BeliefLearner
 
 
 class AlwaysGo(Agent):
@@ -104,3 +104,4 @@ __all__ = [
     "MixedNE",
     "create_agent",
 ]
+

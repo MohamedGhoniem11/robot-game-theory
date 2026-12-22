@@ -4,7 +4,7 @@ import random
 
 from agents.policies import MixedNE, create_agent
 from game.payoffs import ACTIONS, PAYOFFS
-from learning import BeliefLearner
+from agents.learning import BeliefLearner
 from sim.warehouse import RobotRequest, WarehouseConfig, WarehouseSimulation
 from warehouse_live.metrics import decision
 
@@ -138,3 +138,4 @@ def build(fleet=20, traffic=35, seed=7, first="BeliefLearner", second="MixedNE",
     frames[0]["policies"] = [agent.name for agent in agents.values()]
     frames[0]["matrix"] = [[PAYOFFS[a, b] for b in ACTIONS] for a in ACTIONS]
     return frames
+

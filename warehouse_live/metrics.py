@@ -1,8 +1,8 @@
 """Observe the actual decision without sampling a second time."""
 
 from agents.policies import MixedNE
-from beliefs import BeliefRobot
-from learning import BeliefLearner
+from agents.beliefs import BeliefRobot
+from agents.learning import BeliefLearner
 from game.payoffs import A
 
 
@@ -21,3 +21,4 @@ def decision(policy, opponent, action, payoff, before):
     sigma = [probability, (1 - base_go) * (1 - policy.slow), policy.slow]
     return dict(policy=agent.name, action=action, payoff=payoff, before=before,
                 after=after, belief=belief, scores=scores, p=probability, sigma=sigma)
+

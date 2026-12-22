@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 
 from agents.base import ACTIONS, Agent
-from beliefs import br_to_belief, choose_best_response
+from agents.beliefs import br_to_belief, choose_best_response
 from game.payoffs import A
 
 
@@ -55,3 +55,4 @@ class BeliefLearner(Agent):
 
 
 __all__ = ["BeliefLearner"]
+
