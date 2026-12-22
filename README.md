@@ -2,6 +2,24 @@
 
 A Python project about two autonomous robots sharing a narrow warehouse aisle. The team will use game theory to study safe crossing, waiting and robot decision rules.
 
+## Run the visual dashboard
+
+The local dashboard shows four aisles, robot queues, decisions, payoffs, learning history and collision risk. From the project folder, double-click `warehouse_live/Launch.cmd`, or run:
+
+```powershell
+.\.venv\Scripts\python.exe .\warehouse_live\server.py
+```
+
+The server opens the dashboard in your browser and stays active in the terminal. Close the dashboard with Ctrl+C in that terminal. Choose the same settings and random seed to replay the same dashboard run. For the original experiment's aisle assignment behavior, open **Advanced** and select **Original experiment** under Traffic routing.
+
+## Run the experiments
+
+```powershell
+.\.venv\Scripts\python.exe experiments\run_all.py --seeds 10 --ticks 5000 --outdir results
+```
+
+This writes the E1–E5 encounter logs and `results/delivery_summary.csv`.
+
 ## Project folders
 
 - `game/` — shared payoff table and game calculations
@@ -12,13 +30,9 @@ A Python project about two autonomous robots sharing a narrow warehouse aisle. T
 - `results/` — generated simulation data and figures
 - `report/` — final report materials
 
-## Planned commit sequence
+## Repository history
 
-1. `chore: add project structure` — create the folders and this README.
-2. `feat: add shared game model` — add the agreed actions and payoffs.
-3. `feat: add robot policies` — add fixed and learning agents.
-4. `feat: add warehouse simulator` — add aisle queues and conflict outcomes.
-5. `feat: add experiment runner` — run E1–E5 and save results.
-6. `test: verify game and simulation` — add checks for theory and simulator behavior.
-
-This first push contains the README and empty folder markers only. Lecture PDFs, other Markdown notes, images and Python source files are not part of this commit.
+- `chore: add project structure` — establish the project folders and initial README.
+- `feat: complete warehouse agents and experiments` — add the six policies, four-aisle simulation, tests and E1–E5 data.
+- `fix: support direct warehouse launch` — fix imports when the simulator starts as a script.
+- The current commit adds the local visual dashboard and its launch guide.

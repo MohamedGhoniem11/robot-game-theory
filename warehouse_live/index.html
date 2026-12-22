@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisle Lab • Robot cooperation</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><div class="brand"><b>◈</b> Aisle Lab <small>Robot cooperation</small></div><span id="state">Building replay…</span></header>
+<details id="guide"><summary>How to play　·　1 Choose rules　 →　 2 Press Play　 →　 3 Click a robot　 →　 4 Read its payoff</summary>
+<p><strong>One tick</strong> advances the clock. A round happens when two robots face each other at a free aisle. A solo trip earns no game points.</p>
+<p><strong>σ (sigma)</strong> shows the robot’s own chances of Go, Yield and Slow. <strong>θ (theta)</strong> shows what a belief policy expects its opponent to do. A learner revises θ after each meeting.</p>
+<p><strong>Read the highlighted cell</strong> across the west robot’s row and down the east robot’s column. Add the first score to West and the second to East. Use Pause on decisions to study a round.</p>
+<p><strong>Try Slow</strong> in Advanced. Compare Slow with Yield against the same opponent move. Yield always earns one extra point. This is strict dominance.</p></details>
+<main>
+<aside><h2>Fleet settings</h2><form id="settings">
+<div id="basic"></div>
+<div id="hint" role="status">Hover or focus a setting to see how it works.</div>
+<button type="button" id="advanced" aria-expanded="false" aria-controls="more">Advanced ＋</button>
+<div id="more" hidden>
+<label>Traffic routing<select name="balanced"><option value="1">Balanced</option><option value="0">Original experiment</option></select></label>
+</div></form>
+<button id="reset">Restore defaults</button><p>Changing settings restarts the replay.</p></aside>
+<section>
+<div class="transport"><div id="dial"><b id="tick">0</b>tick</div>
+<div class="grow"><div class="controls">
+<button id="home" title="Restart" aria-label="Restart">↺</button><button id="prev" title="Previous tick" aria-label="Previous tick">◀</button>
+<button id="play">▶ Play</button><button id="next" title="Next tick" aria-label="Next tick">▶</button>
+<select id="speed" aria-label="Speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
+<label><input type="checkbox" id="stop"> Pause on decisions</label></div>
+<input id="time" type="range" min="0" max="299" value="0" aria-label="Tick"></div></div>
+<article class="floor"><h2>Warehouse <small id="fleet"></small></h2>
+<div class="ends"><span>WEST →</span><span>ONE WAY AT A TIME</span><span>← EAST</span></div>
+<div id="lanes"></div>
+<p>Click a robot to track it. Click an aisle to follow its queue.</p></article>
+<article id="story"></article>
+<article><h2>Robot scores <small>Change above total · click to follow</small></h2><div id="scores"></div></article>
+</section>
+<section id="right">
+<article id="matrix"></article>
+<article id="detail"></article>
+<article><h2>Collision trend</h2><div id="stats"></div>
+<svg id="chart" viewBox="0 0 320 112" role="img" aria-label="Cumulative risk and collision rate by tick"></svg>
+<div class="key"><span id="pred"></span><span id="obs"></span></div>
+<p>All four aisles · cumulative per contested round</p></article>
+</section></main>
+<script src="/dashboard.js"></script></body></html>
